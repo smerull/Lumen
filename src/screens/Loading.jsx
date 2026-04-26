@@ -1,4 +1,4 @@
-import LumenLogo from '../components/ui/Logo.jsx'
+import AlthieraLogo from '../components/ui/Logo.jsx'
 import Icon from '../components/ui/Icon.jsx'
 import Progress from '../components/ui/Progress.jsx'
 
@@ -27,8 +27,8 @@ export default function Loading({ t, stage, trainData }) {
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 20 }}>
-          <LumenLogo size={26} />
-          <span style={{ fontSize: 16, fontWeight: 600, letterSpacing: -0.3 }}>Lumen</span>
+          <AlthieraLogo size={26} />
+          <span style={{ fontSize: 16, fontWeight: 600, letterSpacing: -0.3 }}>Althiera</span>
           <span
             style={{
               marginLeft: 'auto',

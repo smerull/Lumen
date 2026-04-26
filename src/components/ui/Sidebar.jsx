@@ -1,4 +1,4 @@
-import LumenLogo from './Logo.jsx'
+import AlthieraLogo from './Logo.jsx'
 import Icon from './Icon.jsx'
 
 export default function Sidebar({ current, onNav, t, lang, setLang }) {
@@ -22,8 +22,8 @@ export default function Sidebar({ current, onNav, t, lang, setLang }) {
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 8px 22px' }}>
-        <LumenLogo size={26} />
-        <span style={{ fontSize: 17, fontWeight: 600, letterSpacing: -0.3 }}>Lumen</span>
+        <AlthieraLogo size={26} />
+        <span style={{ fontSize: 17, fontWeight: 600, letterSpacing: -0.3 }}>Althiera</span>
       </div>
 
       <nav style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>

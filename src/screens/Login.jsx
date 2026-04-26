@@ -1,4 +1,4 @@
-import LumenLogo from '../components/ui/Logo.jsx'
+import AlthieraLogo from '../components/ui/Logo.jsx'
 import Icon from '../components/ui/Icon.jsx'
 import Button from '../components/ui/Button.jsx'
 
@@ -31,11 +31,11 @@ export default function Login({ t, onSignIn, onBack }) {
             fontFamily: 'inherit',
           }}
         >
-          <Icon name="arrow-left" size={14} /> Lumen
+          <Icon name="arrow-left" size={14} /> Althiera
         </button>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 24 }}>
-          <LumenLogo size={32} />
-          <span style={{ fontSize: 22, fontWeight: 600, letterSpacing: -0.4 }}>Lumen</span>
+          <AlthieraLogo size={32} />
+          <span style={{ fontSize: 22, fontWeight: 600, letterSpacing: -0.4 }}>Althiera</span>
         </div>
         <h1 style={{ fontSize: 28, fontWeight: 600, letterSpacing: -0.6, margin: '0 0 8px' }}>
           {t.welcome_back}
@@ -102,7 +102,7 @@ export default function Login({ t, onSignIn, onBack }) {
           <input
             type="password"
             placeholder={t.password}
-            defaultValue="lumenisbright"
+            defaultValue="althierabright"
             style={{
               padding: '12px 14px',
               border: '1px solid #E2E8F0',

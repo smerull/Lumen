@@ -1,4 +1,4 @@
-import LumenLogo from '../components/ui/Logo.jsx'
+import AlthieraLogo from '../components/ui/Logo.jsx'
 import Icon from '../components/ui/Icon.jsx'
 import Button from '../components/ui/Button.jsx'
 import Donut from '../components/ui/Donut.jsx'
@@ -24,8 +24,8 @@ export default function Landing({ t, lang, setLang, onStart, onLogin }) {
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <LumenLogo size={26} />
-          <span style={{ fontSize: 17, fontWeight: 600, letterSpacing: -0.3 }}>Lumen</span>
+          <AlthieraLogo size={26} />
+          <span style={{ fontSize: 17, fontWeight: 600, letterSpacing: -0.3 }}>Althiera</span>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <div style={{ display: 'flex', gap: 4, padding: 3, background: '#F1F5F9', borderRadius: 8 }}>
@@ -225,7 +225,7 @@ export default function Landing({ t, lang, setLang, onStart, onLogin }) {
               >
                 <Icon name="chat" size={15} />
               </div>
-              <div style={{ fontSize: 13, fontWeight: 500 }}>Lumen AI</div>
+              <div style={{ fontSize: 13, fontWeight: 500 }}>Althiera AI</div>
             </div>
             <div
               style={{

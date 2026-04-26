@@ -409,7 +409,7 @@ export default function Dashboard({ t, lang, onStart, onNav, history, modelReady
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <Icon name="sparkle" size={14} color="#7C3AED" />
-                <div style={{ fontSize: 12, fontWeight: 600, color: '#6D28D9' }}>Lumen AI</div>
+                <div style={{ fontSize: 12, fontWeight: 600, color: '#6D28D9' }}>Althiera AI</div>
               </div>
               <div style={{ fontSize: 12, color: '#475569', marginTop: 8, lineHeight: 1.55 }}>
                 {lang === 'id'

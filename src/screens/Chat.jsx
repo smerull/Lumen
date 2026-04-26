@@ -33,7 +33,7 @@ export default function Chat({ t, lang }) {
 
   return (
     <div className="fade-in" style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
-      <Topbar title="Lumen AI" subtitle={t.chat_intro} />
+      <Topbar title="Althiera AI" subtitle={t.chat_intro} />
       <div ref={scrollRef} style={{ flex: 1, overflow: 'auto', padding: '24px 32px' }}>
         <div
           style={{
