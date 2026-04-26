@@ -1,0 +1,82 @@
+/* Lumen — design tokens + base styles */
+:root {
+  --bg: #FFFFFF;
+  --bg-soft: #FAFBFF;
+  --surface-1: #F8FAFC;
+  --surface-2: #F1F5F9;
+  --ink: #0F172A;
+  --ink-2: #1E1B4B;
+  --slate-1: #334155;
+  --slate-2: #475569;
+  --muted: #64748B;
+  --muted-2: #94A3B8;
+  --hairline: #EEF1F4;
+  --hairline-strong: #E2E8F0;
+
+  --accent-from: #7C3AED;
+  --accent-to: #06B6D4;
+  --accent-soft: #F5F3FF;
+  --accent-ink: #6D28D9;
+
+  --success: #10B981;
+  --success-soft: #ECFDF5;
+  --warn: #F59E0B;
+  --warn-soft: #FFFBEB;
+  --danger: #DC2626;
+  --danger-soft: #FEF2F2;
+  --info: #6366F1;
+  --info-soft: #EEF2FF;
+
+  --r-1: 6px;
+  --r-2: 10px;
+  --r-3: 14px;
+  --r-4: 18px;
+
+  --shadow-1: 0 1px 2px rgba(15,23,42,.04);
+  --shadow-2: 0 1px 2px rgba(15,23,42,.04), 0 6px 18px -6px rgba(15,23,42,.08);
+  --shadow-3: 0 20px 60px -20px rgba(15,23,42,.25);
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; }
+
+body {
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--bg);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.005em;
+}
+
+#root { height: 100%; }
+
+button { font: inherit; color: inherit; cursor: pointer; }
+
+input, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+
+/* scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--hairline-strong); border-radius: 999px; border: 2px solid var(--bg); }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* utility animations */
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes bounce {
+  0%, 80%, 100% { transform: translateY(0); opacity: .4; }
+  40%           { transform: translateY(-4px); opacity: 1; }
+}
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in { animation: fade-in .25s ease both; }
