@@ -1,16 +1,45 @@
-# React + Vite
+# Althiera
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Bilingual (ID/EN) mental-health self check-in app. An LSTM (TensorFlow.js, in-browser) classifies 17 questionnaire features into Normal / Depression / Bipolar Type-1 / Bipolar Type-2, with confidence and signal-strength explainability.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Vite + React 19
+- TensorFlow.js (LSTM trained on a 120-row clinical CSV at app startup, in a Web Worker)
+- Recharts for training curves
+- Google Identity Services (Sign in with Google)
 
-## React Compiler
+## Run locally
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+cp .env.example .env.local   # fill in VITE_GOOGLE_CLIENT_ID (optional)
+npm run dev
+```
 
-## Expanding the ESLint configuration
+The model trains on first load (~5–15s, browser only — no download). The Google button renders only when `VITE_GOOGLE_CLIENT_ID` is set; otherwise the login screen falls back to a demo mode that skips straight into the dashboard.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Set up Google sign-in
+
+1. Open the [Google Cloud Console → Credentials](https://console.cloud.google.com/apis/credentials).
+2. **Create credentials → OAuth client ID → Web application**.
+3. Authorized JavaScript origins:
+   - `http://localhost:5173` (dev)
+   - your production URL (e.g. `https://althiera.vercel.app`)
+4. Copy the Client ID into `.env.local` as `VITE_GOOGLE_CLIENT_ID`.
+5. Restart `npm run dev`.
+
+User profile (name, email, avatar) is persisted in `localStorage`. No backend, no server-side session.
+
+## Build
+
+```bash
+npm run build      # outputs to dist/
+npm run preview    # serve the build locally
+```
+
+## Deploy
+
+Static site — works on Vercel, Netlify, Cloudflare Pages, or any static host.
+
+For Vercel/Cloudflare Pages, add `VITE_GOOGLE_CLIENT_ID` as a build-time environment variable in the project settings, then redeploy.

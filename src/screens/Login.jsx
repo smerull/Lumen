@@ -1,8 +1,39 @@
+import { useEffect, useRef, useState } from 'react'
 import AlthieraLogo from '../components/ui/Logo.jsx'
 import Icon from '../components/ui/Icon.jsx'
 import Button from '../components/ui/Button.jsx'
+import {
+  isGoogleConfigured,
+  setupGoogleAuth,
+  renderGoogleButton,
+} from '../utils/googleAuth.js'
 
-export default function Login({ t, onSignIn, onBack }) {
+export default function Login({ t, lang, onSignIn, onGoogleUser, onBack }) {
+  const googleSlotRef = useRef(null)
+  const [authError, setAuthError] = useState('')
+
+  useEffect(() => {
+    if (!isGoogleConfigured) return
+    let cancelled = false
+    setupGoogleAuth((user) => {
+      if (cancelled) return
+      onGoogleUser?.(user)
+    })
+      .then(() => {
+        if (!cancelled && googleSlotRef.current) {
+          renderGoogleButton(googleSlotRef.current, {
+            locale: lang === 'id' ? 'id' : 'en',
+          })
+        }
+      })
+      .catch((err) => {
+        if (!cancelled) setAuthError(err.message)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [lang, onGoogleUser])
+
   return (
     <div
       className="fade-in"
@@ -42,27 +73,47 @@ export default function Login({ t, onSignIn, onBack }) {
         </h1>
         <p style={{ fontSize: 14, color: '#64748B', margin: '0 0 28px' }}>{t.sign_in_sub}</p>
 
-        <Button variant="secondary" full size="lg" onClick={onSignIn}>
-          <svg width="16" height="16" viewBox="0 0 24 24">
-            <path
-              fill="#4285F4"
-              d="M22.5 12.2c0-.7-.1-1.4-.2-2.1H12v4h5.9c-.3 1.4-1 2.5-2.2 3.3v2.8h3.6c2.1-2 3.2-4.9 3.2-8z"
-            />
-            <path
-              fill="#34A853"
-              d="M12 23c2.9 0 5.4-1 7.2-2.6l-3.6-2.8c-1 .7-2.3 1.1-3.6 1.1-2.8 0-5.2-1.9-6-4.4H2.3v2.9C4.1 20.7 7.8 23 12 23z"
-            />
-            <path
-              fill="#FBBC04"
-              d="M6 14.3c-.2-.7-.3-1.4-.3-2.3s.1-1.6.3-2.3V6.8H2.3C1.5 8.4 1 10.1 1 12s.5 3.6 1.3 5.2L6 14.3z"
-            />
-            <path
-              fill="#EA4335"
-              d="M12 5.4c1.6 0 3 .5 4.1 1.6l3.1-3.1C17.4 2.1 14.9 1 12 1 7.8 1 4.1 3.3 2.3 6.8L6 9.7c.8-2.5 3.2-4.3 6-4.3z"
-            />
-          </svg>
-          {t.continue_google}
-        </Button>
+        {isGoogleConfigured ? (
+          <div
+            ref={googleSlotRef}
+            style={{ display: 'flex', justifyContent: 'center', minHeight: 44 }}
+          />
+        ) : (
+          <Button variant="secondary" full size="lg" onClick={onSignIn}>
+            <svg width="16" height="16" viewBox="0 0 24 24">
+              <path
+                fill="#4285F4"
+                d="M22.5 12.2c0-.7-.1-1.4-.2-2.1H12v4h5.9c-.3 1.4-1 2.5-2.2 3.3v2.8h3.6c2.1-2 3.2-4.9 3.2-8z"
+              />
+              <path
+                fill="#34A853"
+                d="M12 23c2.9 0 5.4-1 7.2-2.6l-3.6-2.8c-1 .7-2.3 1.1-3.6 1.1-2.8 0-5.2-1.9-6-4.4H2.3v2.9C4.1 20.7 7.8 23 12 23z"
+              />
+              <path
+                fill="#FBBC04"
+                d="M6 14.3c-.2-.7-.3-1.4-.3-2.3s.1-1.6.3-2.3V6.8H2.3C1.5 8.4 1 10.1 1 12s.5 3.6 1.3 5.2L6 14.3z"
+              />
+              <path
+                fill="#EA4335"
+                d="M12 5.4c1.6 0 3 .5 4.1 1.6l3.1-3.1C17.4 2.1 14.9 1 12 1 7.8 1 4.1 3.3 2.3 6.8L6 9.7c.8-2.5 3.2-4.3 6-4.3z"
+              />
+            </svg>
+            {t.continue_google}
+          </Button>
+        )}
+
+        {authError && (
+          <div
+            style={{
+              marginTop: 10,
+              fontSize: 12,
+              color: '#DC2626',
+              textAlign: 'center',
+            }}
+          >
+            {authError}
+          </div>
+        )}
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, margin: '20px 0' }}>
           <div style={{ flex: 1, height: 1, background: '#E2E8F0' }} />

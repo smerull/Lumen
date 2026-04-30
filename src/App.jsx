@@ -11,10 +11,12 @@ import Chat from './screens/Chat.jsx'
 import Loading from './screens/Loading.jsx'
 import { I18N } from './data/i18n.js'
 import { SAMPLE_HISTORY } from './data/sample.js'
+import { getStoredUser, signOut as gSignOut } from './utils/googleAuth.js'
 
 export default function App() {
   const [lang, setLang] = useState('id')
-  const [route, setRoute] = useState('landing')
+  const [user, setUser] = useState(() => getStoredUser())
+  const [route, setRoute] = useState(() => (getStoredUser() ? 'dashboard' : 'landing'))
   const [modelReady, setModelReady] = useState(false)
   const [loadStage, setLoadStage] = useState('building')
   const [trainData, setTrainData] = useState(null)
@@ -27,6 +29,19 @@ export default function App() {
 
   const workerRef = useRef(null)
   const t = I18N[lang]
+
+  const handleGoogleUser = (u) => {
+    setUser(u)
+    setRoute('dashboard')
+  }
+
+  const handleSignOut = () => {
+    gSignOut()
+    setUser(null)
+    setLatestResult(null)
+    setPendingSymptoms(null)
+    setRoute('landing')
+  }
 
   /* spin up the LSTM worker on mount */
   useEffect(() => {
@@ -93,7 +108,15 @@ export default function App() {
     )
   }
   if (route === 'login') {
-    return <Login t={t} onSignIn={() => setRoute('dashboard')} onBack={() => setRoute('landing')} />
+    return (
+      <Login
+        t={t}
+        lang={lang}
+        onSignIn={() => setRoute('dashboard')}
+        onGoogleUser={handleGoogleUser}
+        onBack={() => setRoute('landing')}
+      />
+    )
   }
 
   /* For app routes, show the loading splash if the model is not ready yet AND
@@ -112,7 +135,15 @@ export default function App() {
         color: '#0F172A',
       }}
     >
-      <Sidebar current={route} onNav={setRoute} t={t} lang={lang} setLang={setLang} />
+      <Sidebar
+        current={route}
+        onNav={setRoute}
+        t={t}
+        lang={lang}
+        setLang={setLang}
+        user={user}
+        onSignOut={handleSignOut}
+      />
       <main
         style={{
           flex: 1,
